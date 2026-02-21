@@ -1,24 +1,44 @@
 import flet as ft
+
+# Base button class for all calculator buttons
+# expand=1 means all buttons take equal space by default
 @ft.control
 class CalcButton(ft.Button):
     expand: int = 1
+
+# Digit buttons (0-9 and decimal point)
 @ft.control
 class DigitButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.BLUE_GREY_800
     color: ft.Colors = ft.Colors.WHITE
+
+# Operator buttons (+, -, *, /, =)
 @ft.control
 class ActionButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.PURPLE
     color: ft.Colors = ft.Colors.WHITE
+
+# Extra action buttons (AC, +/-, %)
 @ft.control
 class ExtraActionButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.BLUE_GREY_400
     color: ft.Colors = ft.Colors.BLACK
-    
+
+
 class CalculatorApp(ft.Column):
     def __init__(self):
         super().__init__()
+
+        # Current expression being built (e.g. "2+3*4")
+        self.expression = ""
+
+        # Flag to indicate if a new calculation is starting
+        self.new_input = True
+
+        # Display text for the result
         self.result = ft.Text(value="0", color=ft.Colors.WHITE, size=40)
+
+        # Calculator layout
         self.controls = [
             ft.Container(
                 width=350,
@@ -27,43 +47,58 @@ class CalculatorApp(ft.Column):
                 padding=20,
                 content=ft.Column(
                     controls=[
-                        ft.Row(controls=[self.result], alignment=ft.MainAxisAlignment.END),
+                        # Result display row, aligned to the right
+                        ft.Row(
+                            controls=[self.result],
+                            alignment=ft.MainAxisAlignment.END
+                        ),
+                        # Row 1: AC, +/-, %, /
                         ft.Row(controls=[
-                        ExtraActionButton(content="AC"),
-                        ExtraActionButton(content="+/-"),
-                        ExtraActionButton(content="%"),
-                        ActionButton(content="/"),
-                    ]),
-                    ft.Row(controls=[
-                        DigitButton(content="7"),
-                        DigitButton(content="8"),
-                        DigitButton(content="9"),
-                        ActionButton(content="*"),
-                    ]),
-                    ft.Row(controls=[
-                        DigitButton(content="4"),
-                        DigitButton(content="5"),
-                        DigitButton(content="6"),
-                        ActionButton(content="-"),
-                    ]),
-                    ft.Row(controls=[
-                        DigitButton(content="1"),
-                        DigitButton(content="2"),
-                        DigitButton(content="3"),
-                        ActionButton(content="+"),
-                    ]),
-                    ft.Row(controls=[
-                        DigitButton(content="0", expand=2),
-                        DigitButton(content="."),
-                        ActionButton(content="="),
-                    ]),
+                            ExtraActionButton(content="AC", on_click=self.button_clicked),
+                            ExtraActionButton(content="+/-", on_click=self.button_clicked),
+                            ExtraActionButton(content="%", on_click=self.button_clicked),
+                            ActionButton(content="/", on_click=self.button_clicked),
+                        ]),
+                        # Row 2: 7, 8, 9, *
+                        ft.Row(controls=[
+                            DigitButton(content="7", on_click=self.button_clicked),
+                            DigitButton(content="8", on_click=self.button_clicked),
+                            DigitButton(content="9", on_click=self.button_clicked),
+                            ActionButton(content="*", on_click=self.button_clicked),
+                        ]),
+                        # Row 3: 4, 5, 6, -
+                        ft.Row(controls=[
+                            DigitButton(content="4", on_click=self.button_clicked),
+                            DigitButton(content="5", on_click=self.button_clicked),
+                            DigitButton(content="6", on_click=self.button_clicked),
+                            ActionButton(content="-", on_click=self.button_clicked),
+                        ]),
+                        # Row 4: 1, 2, 3, +
+                        ft.Row(controls=[
+                            DigitButton(content="1", on_click=self.button_clicked),
+                            DigitButton(content="2", on_click=self.button_clicked),
+                            DigitButton(content="3", on_click=self.button_clicked),
+                            ActionButton(content="+", on_click=self.button_clicked),
+                        ]),
+                        # Row 5: 0 (double width), ., =
+                        ft.Row(controls=[
+                            DigitButton(content="0", expand=2, on_click=self.button_clicked),
+                            DigitButton(content=".", on_click=self.button_clicked),
+                            ActionButton(content="=", on_click=self.button_clicked),
+                        ]),
                     ]
                 )
             )
         ]
-        
+
+    def button_clicked(self, e):
+        # Handle button clicks (logic to be implemented)
+        pass
+
+
 def main(page: ft.Page):
     page.add(CalculatorApp())
-    
+
+
 if __name__ == "__main__":
     ft.run(main)
