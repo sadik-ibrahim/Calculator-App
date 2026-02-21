@@ -2,23 +2,31 @@ import flet as ft
 
 # Base button class for all calculator buttons
 # expand=1 means all buttons take equal space by default
+
+
 @ft.control
 class CalcButton(ft.Button):
     expand: int = 1
 
 # Digit buttons (0-9 and decimal point)
+
+
 @ft.control
 class DigitButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.BLUE_GREY_800
     color: ft.Colors = ft.Colors.WHITE
 
 # Operator buttons (+, -, *, /, =)
+
+
 @ft.control
 class ActionButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.PURPLE
     color: ft.Colors = ft.Colors.WHITE
 
 # Extra action buttons (AC, +/-, %)
+
+
 @ft.control
 class ExtraActionButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.BLUE_GREY_400
@@ -54,37 +62,56 @@ class CalculatorApp(ft.Column):
                         ),
                         # Row 1: AC, +/-, %, /
                         ft.Row(controls=[
-                            ExtraActionButton(content="AC", on_click=self.button_clicked),
-                            ExtraActionButton(content="+/-", on_click=self.button_clicked),
-                            ExtraActionButton(content="%", on_click=self.button_clicked),
-                            ActionButton(content="/", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="AC", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="+/-", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="%", on_click=self.button_clicked),
+                            ActionButton(
+                                content="/", on_click=self.button_clicked),
                         ]),
                         # Row 2: 7, 8, 9, *
                         ft.Row(controls=[
-                            DigitButton(content="7", on_click=self.button_clicked),
-                            DigitButton(content="8", on_click=self.button_clicked),
-                            DigitButton(content="9", on_click=self.button_clicked),
-                            ActionButton(content="*", on_click=self.button_clicked),
+                            DigitButton(
+                                content="7", on_click=self.button_clicked),
+                            DigitButton(
+                                content="8", on_click=self.button_clicked),
+                            DigitButton(
+                                content="9", on_click=self.button_clicked),
+                            ActionButton(
+                                content="*", on_click=self.button_clicked),
                         ]),
                         # Row 3: 4, 5, 6, -
                         ft.Row(controls=[
-                            DigitButton(content="4", on_click=self.button_clicked),
-                            DigitButton(content="5", on_click=self.button_clicked),
-                            DigitButton(content="6", on_click=self.button_clicked),
-                            ActionButton(content="-", on_click=self.button_clicked),
+                            DigitButton(
+                                content="4", on_click=self.button_clicked),
+                            DigitButton(
+                                content="5", on_click=self.button_clicked),
+                            DigitButton(
+                                content="6", on_click=self.button_clicked),
+                            ActionButton(
+                                content="-", on_click=self.button_clicked),
                         ]),
                         # Row 4: 1, 2, 3, +
                         ft.Row(controls=[
-                            DigitButton(content="1", on_click=self.button_clicked),
-                            DigitButton(content="2", on_click=self.button_clicked),
-                            DigitButton(content="3", on_click=self.button_clicked),
-                            ActionButton(content="+", on_click=self.button_clicked),
+                            DigitButton(
+                                content="1", on_click=self.button_clicked),
+                            DigitButton(
+                                content="2", on_click=self.button_clicked),
+                            DigitButton(
+                                content="3", on_click=self.button_clicked),
+                            ActionButton(
+                                content="+", on_click=self.button_clicked),
                         ]),
                         # Row 5: 0 (double width), ., =
                         ft.Row(controls=[
-                            DigitButton(content="0", expand=2, on_click=self.button_clicked),
-                            DigitButton(content=".", on_click=self.button_clicked),
-                            ActionButton(content="=", on_click=self.button_clicked),
+                            DigitButton(content="0", expand=2,
+                                        on_click=self.button_clicked),
+                            DigitButton(
+                                content=".", on_click=self.button_clicked),
+                            ActionButton(
+                                content="=", on_click=self.button_clicked),
                         ]),
                     ]
                 )
@@ -92,8 +119,47 @@ class CalculatorApp(ft.Column):
         ]
 
     def button_clicked(self, e):
-        # Handle button clicks (logic to be implemented)
-        pass
+        data = e.control.content
+
+        if data == "AC":
+            self.expression = ""
+            self.new_input = True
+            self.result.value = "0"
+            self.update()
+        elif data in ["+", "-", "*", "/"]:
+            self.expression += data  
+            self.result.value = self.expression
+            self.new_input = False
+            self.update()
+        elif data == "=":
+            try:
+                equals = eval(self.expression)
+                self.expression = str(equals)
+                self.result.value = str(equals)
+                self.new_input = True
+                self.update()
+            except:
+                self.result.value = "Erro"
+                self.new_input = True
+                self.update()
+        elif data == "+/-":
+            self.expression = f"-({self.expression})"
+            self.result.value = self.expression
+            self.new_input = False
+            self.update()
+        elif data == "%":
+            self.expression = str(eval(f"({self.expression})/100"))
+            self.result.value = self.expression
+            self.new_input = False
+            self.update()
+        else:   #If number or Decimal point
+            if self.new_input:
+                self.expression = data  
+                self.new_input = False
+            else:
+                self.expression += data  
+            self.result.value = self.expression
+            self.update()
 
 
 def main(page: ft.Page):
