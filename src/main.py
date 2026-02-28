@@ -63,6 +63,9 @@ class CalculatorApp(ft.Column):
         # Flag to indicate if a new calculation is starting
         self.new_input = True
 
+        # Display text for the full expression (above the result)
+        self.expression_display = ft.Text(value="", color=ft.Colors.WHITE_54, size=20, text_align=ft.TextAlign.RIGHT)
+
         # Display text for the result
         self.result = ft.Text(value="0", color=ft.Colors.WHITE, size=40)
 
@@ -75,6 +78,11 @@ class CalculatorApp(ft.Column):
                 padding=20,
                 content=ft.Column(
                     controls=[
+                        # Expression display row (above result), aligned to the right
+                        ft.Row(
+                            controls=[self.expression_display],
+                            alignment=ft.MainAxisAlignment.END
+                        ),
                         # Result display row, aligned to the right
                         ft.Row(
                             controls=[self.result],
@@ -144,38 +152,45 @@ class CalculatorApp(ft.Column):
         if data == "AC":
             self.expression = ""
             self.new_input = True
+            self.expression_display.value = ""
             self.result.value = "0"
             self.update()
         elif data in ["+", "-", "*", "/"]:
-            self.expression += data  
+            self.expression += data
+            self.expression_display.value = self.expression
             self.result.value = self.expression
             self.new_input = False
             self.update()
         elif data == "=":
+            expression_before_equals = self.expression
             try:
                 equals = format_result(sympify(self.expression))
             except Exception:
                 equals = "Erro"
             self.expression = equals
+            self.expression_display.value = expression_before_equals + " ="
             self.result.value = equals
             self.new_input = True
             self.update()
         elif data == "+/-":
             self.expression = f"-({self.expression})"
+            self.expression_display.value = self.expression
             self.result.value = self.expression
             self.new_input = False
             self.update()
         elif data == "%":
             self.expression = format_result(sympify(f"({self.expression})/100"))
+            self.expression_display.value = self.expression
             self.result.value = self.expression
             self.new_input = False
             self.update()
         else:   #If number or Decimal point
             if self.new_input:
-                self.expression = data  
+                self.expression = data
                 self.new_input = False
             else:
-                self.expression += data  
+                self.expression += data
+            self.expression_display.value = self.expression
             self.result.value = self.expression
             self.update()
 
