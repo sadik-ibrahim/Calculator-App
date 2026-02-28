@@ -153,22 +153,20 @@ class CalculatorApp(ft.Column):
             self.update()
         elif data == "=":
             try:
-                equals = eval(self.expression)
-                self.expression = str(equals)
-                self.result.value = str(equals)
-                self.new_input = True
-                self.update()
-            except:
-                self.result.value = "Erro"
-                self.new_input = True
-                self.update()
+                equals = format_result(sympify(self.expression))
+            except Exception:
+                equals = "Erro"
+            self.expression = equals
+            self.result.value = equals
+            self.new_input = True
+            self.update()
         elif data == "+/-":
             self.expression = f"-({self.expression})"
             self.result.value = self.expression
             self.new_input = False
             self.update()
         elif data == "%":
-            self.expression = str(eval(f"({self.expression})/100"))
+            self.expression = format_result(sympify(f"({self.expression})/100"))
             self.result.value = self.expression
             self.new_input = False
             self.update()
