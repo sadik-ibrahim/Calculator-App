@@ -1,4 +1,24 @@
+import math
+
 import flet as ft
+from sympy import sympify
+
+
+def format_result(value):
+    #Format a SymPy result for display with correct precision
+    try:
+        f = float(value)
+        #simpy can return -inf or inf, which are not valid results
+        if not math.isfinite(f):
+            return "Erro"
+        # Show as integer if there is no decimal part
+        if f == int(f):
+            return str(int(f))
+        # Up to 10 significant figures, stripping non significant zeros
+        return f"{f:.10g}"
+    except Exception:
+        return "Erro"
+
 
 # Base button class for all calculator buttons
 # expand=1 means all buttons take equal space by default
