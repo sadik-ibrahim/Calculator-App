@@ -37,6 +37,7 @@ def add_thousand_separator(s):
 @ft.control
 class CalcButton(ft.Button):
     expand: int = 1
+    pass
 
 # Digit buttons (0-9 and decimal point)
 
@@ -64,8 +65,14 @@ class ExtraActionButton(CalcButton):
 
 
 class CalculatorApp(ft.Column):
-    def __init__(self):
+    def __init__(self, fullscreen=False):
         super().__init__()
+
+        if fullscreen:
+            self.expand = True
+
+        # Button height: taller on mobile, default on desktop
+        self._bh = 55 if fullscreen else None
 
         # Current expression being built (e.g. "2+3*4")
         self.expression = ""
@@ -82,13 +89,17 @@ class CalculatorApp(ft.Column):
         # Calculator layout
         self.controls = [
             ft.Container(
-                width=380,
+                expand=True if fullscreen else None,
+                width=None if fullscreen else 380,
                 bgcolor=ft.Colors.BLACK,
-                border_radius=20,
-                padding=ft.Padding.only(left=12, right=12, top=20, bottom=12),
+                border_radius=None if fullscreen else 20,
+                padding=ft.Padding.only(left=12, right=12, top=20, bottom=70 if fullscreen else 12),
                 content=ft.Column(
+                    expand=True if fullscreen else None,
                     spacing=8,
                     controls=[
+                        # Spacer: pushes display and buttons to the bottom on fullscreen
+                        ft.Container(expand=True if fullscreen else None),
                         # Expression display row (above result), aligned to the right
                         ft.Row(
                             controls=[self.expression_display],
@@ -99,80 +110,80 @@ class CalculatorApp(ft.Column):
                             controls=[self.result],
                             alignment=ft.MainAxisAlignment.END
                         ),
-                        # Row A: √, n!, mod, rand
-                        ft.Row(spacing=8, controls=[
+                        # Row A: √, n!, mod, ⬅️
+                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
                             ExtraActionButton(
-                                content="√", on_click=self.button_clicked),
+                                content="√", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="n!", on_click=self.button_clicked),
+                                content="n!", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="mod", on_click=self.button_clicked),
+                                content="mod", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="rand", on_click=self.button_clicked),
+                                content="⬅️", on_click=self.button_clicked, height=self._bh),
                         ]),
-                        # Row B: CE, ⬅️, (, )
-                        ft.Row(spacing=8, controls=[
+                        # Row B: CE, rand, (, )
+                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
                             ExtraActionButton(
-                                content="CE", on_click=self.button_clicked),
+                                content="CE", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="⬅️", on_click=self.button_clicked),
+                                content="rand", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="(", on_click=self.button_clicked),
+                                content="(", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content=")", on_click=self.button_clicked),
+                                content=")", on_click=self.button_clicked, height=self._bh),
                         ]),
                         # Row 1: AC, +/-, %, /
-                        ft.Row(spacing=8, controls=[
+                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
                             ExtraActionButton(
-                                content="AC", on_click=self.button_clicked),
+                                content="AC", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="+/-", on_click=self.button_clicked),
+                                content="+/-", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="%", on_click=self.button_clicked),
+                                content="%", on_click=self.button_clicked, height=self._bh),
                             ActionButton(
-                                content="/", on_click=self.button_clicked),
+                                content="/", on_click=self.button_clicked, height=self._bh),
                         ]),
                         # Row 2: 7, 8, 9, *
-                        ft.Row(spacing=8, controls=[
+                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
                             DigitButton(
-                                content="7", on_click=self.button_clicked),
+                                content="7", on_click=self.button_clicked, height=self._bh),
                             DigitButton(
-                                content="8", on_click=self.button_clicked),
+                                content="8", on_click=self.button_clicked, height=self._bh),
                             DigitButton(
-                                content="9", on_click=self.button_clicked),
+                                content="9", on_click=self.button_clicked, height=self._bh),
                             ActionButton(
-                                content="*", on_click=self.button_clicked),
+                                content="*", on_click=self.button_clicked, height=self._bh),
                         ]),
                         # Row 3: 4, 5, 6, -
-                        ft.Row(spacing=8, controls=[
+                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
                             DigitButton(
-                                content="4", on_click=self.button_clicked),
+                                content="4", on_click=self.button_clicked, height=self._bh),
                             DigitButton(
-                                content="5", on_click=self.button_clicked),
+                                content="5", on_click=self.button_clicked, height=self._bh),
                             DigitButton(
-                                content="6", on_click=self.button_clicked),
+                                content="6", on_click=self.button_clicked, height=self._bh),
                             ActionButton(
-                                content="-", on_click=self.button_clicked),
+                                content="-", on_click=self.button_clicked, height=self._bh),
                         ]),
                         # Row 4: 1, 2, 3, +
-                        ft.Row(spacing=8, controls=[
+                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
                             DigitButton(
-                                content="1", on_click=self.button_clicked),
+                                content="1", on_click=self.button_clicked, height=self._bh),
                             DigitButton(
-                                content="2", on_click=self.button_clicked),
+                                content="2", on_click=self.button_clicked, height=self._bh),
                             DigitButton(
-                                content="3", on_click=self.button_clicked),
+                                content="3", on_click=self.button_clicked, height=self._bh),
                             ActionButton(
-                                content="+", on_click=self.button_clicked),
+                                content="+", on_click=self.button_clicked, height=self._bh),
                         ]),
                         # Row 5: 0 (double width), ., =
-                        ft.Row(spacing=8, controls=[
+                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
                             DigitButton(content="0", expand=2,
-                                        on_click=self.button_clicked),
+                                        on_click=self.button_clicked, height=self._bh),
                             DigitButton(
-                                content=".", on_click=self.button_clicked),
+                                content=".", on_click=self.button_clicked, height=self._bh),
                             ActionButton(
-                                content="=", on_click=self.button_clicked),
+                                content="=", on_click=self.button_clicked, height=self._bh),
                         ]),
                     ]
                 )
@@ -283,7 +294,11 @@ class CalculatorApp(ft.Column):
 
 
 def main(page: ft.Page):
-    page.add(CalculatorApp())
+    mobile = page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]
+    if mobile:
+        page.padding = 0
+        page.bgcolor = ft.Colors.BLACK
+    page.add(CalculatorApp(fullscreen=mobile))
 
 
 if __name__ == "__main__":
