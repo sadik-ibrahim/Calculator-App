@@ -1,4 +1,5 @@
 import math
+import random
 
 import flet as ft
 from sympy import sympify
@@ -18,6 +19,15 @@ def format_result(value):
         return f"{f:.10g}"
     except Exception:
         return "Erro"
+
+
+def add_thousand_separator(s):
+    #Add a space as thousand separator to a numeric string for display
+    if not s or s == "Erro":
+        return s
+    parts = s.split(".")
+    parts[0] = f"{int(parts[0]):,}".replace(",", " ")
+    return ".".join(parts)
 
 
 # Base button class for all calculator buttons
