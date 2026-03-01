@@ -187,6 +187,23 @@ class CalculatorApp(ft.Column):
             self.expression_display.value = ""
             self.result.value = "0"
             self.update()
+        elif data == "CE":
+            self.expression = ""
+            self.new_input = True
+            self.result.value = "0"
+            self.update()
+        elif data == "⬅️":
+            self.expression = self.expression[0:-1]
+            self.new_input = False
+            self.expression_display.value = self.expression
+            self.result.value = self.expression
+            self.update()
+        elif data in ["(", ")"]:
+            self.expression += data
+            self.expression_display.value = self.expression
+            self.result.value = self.expression
+            self.new_input = False
+            self.update()
         elif data in ["+", "-", "*", "/"]:
             self.expression += data
             self.expression_display.value = self.expression
@@ -201,7 +218,7 @@ class CalculatorApp(ft.Column):
                 equals = "Erro"
             self.expression = equals
             self.expression_display.value = expression_before_equals + " ="
-            self.result.value = equals
+            self.result.value = add_thousand_separator(equals)
             self.new_input = True
             self.update()
         elif data == "+/-":
@@ -213,8 +230,45 @@ class CalculatorApp(ft.Column):
         elif data == "%":
             self.expression = format_result(sympify(f"({self.expression})/100"))
             self.expression_display.value = self.expression
-            self.result.value = self.expression
+            self.result.value = add_thousand_separator(self.expression)
             self.new_input = False
+            self.update()
+        elif data == "√":
+            try:
+                result = format_result(sympify(f"sqrt({self.expression})"))
+            except Exception:
+                result = "Erro"
+            self.expression_display.value = f"√({self.expression})"
+            self.expression = result
+            self.result.value = add_thousand_separator(result)
+            self.new_input = True
+            self.update()
+        elif data == "n!":
+            try:
+                result = format_result(sympify(f"factorial({self.expression})"))
+            except Exception:
+                result = "Erro"
+            self.expression_display.value = f"({self.expression})!"
+            self.expression = result
+            self.result.value = add_thousand_separator(result)
+            self.new_input = True
+            self.update()
+        elif data == "mod":
+            try:
+                result = format_result(sympify(f"Abs({self.expression})"))
+            except Exception:
+                result = "Erro"
+            self.expression_display.value = f"|{self.expression}|"
+            self.expression = result
+            self.result.value = add_thousand_separator(result)
+            self.new_input = True
+            self.update()
+        elif data == "rand":
+            result = format_result(random.random())
+            self.expression = result
+            self.expression_display.value = "rand"
+            self.result.value = add_thousand_separator(result)
+            self.new_input = True
             self.update()
         else:   #If number or Decimal point
             if self.new_input:
