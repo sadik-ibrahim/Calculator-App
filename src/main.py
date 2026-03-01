@@ -98,6 +98,28 @@ class CalculatorApp(ft.Column):
                             controls=[self.result],
                             alignment=ft.MainAxisAlignment.END
                         ),
+                        # Row A: √, n!, mod, rand
+                        ft.Row(controls=[
+                            ExtraActionButton(
+                                content="√", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="n!", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="mod", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="rand", on_click=self.button_clicked),
+                        ]),
+                        # Row B: CE, ⬅️, (, )
+                        ft.Row(controls=[
+                            ExtraActionButton(
+                                content="CE", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="⬅️", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content="(", on_click=self.button_clicked),
+                            ExtraActionButton(
+                                content=")", on_click=self.button_clicked),
+                        ]),
                         # Row 1: AC, +/-, %, /
                         ft.Row(controls=[
                             ExtraActionButton(
