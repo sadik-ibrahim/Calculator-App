@@ -43,7 +43,7 @@ class CalcButton(ft.Button):
 
 @ft.control
 class DigitButton(CalcButton):
-    bgcolor: ft.Colors = ft.Colors.BLUE_GREY_800
+    bgcolor: ft.Colors = ft.Colors.GREY_900
     color: ft.Colors = ft.Colors.WHITE
 
 # Operator buttons (+, -, *, /, =)
@@ -51,7 +51,7 @@ class DigitButton(CalcButton):
 
 @ft.control
 class ActionButton(CalcButton):
-    bgcolor: ft.Colors = ft.Colors.PURPLE
+    bgcolor: ft.Colors = ft.Colors.DEEP_ORANGE
     color: ft.Colors = ft.Colors.WHITE
 
 # Extra action buttons (AC, +/-, %)
@@ -59,8 +59,8 @@ class ActionButton(CalcButton):
 
 @ft.control
 class ExtraActionButton(CalcButton):
-    bgcolor: ft.Colors = ft.Colors.BLUE_GREY_400
-    color: ft.Colors = ft.Colors.BLACK
+    bgcolor: ft.Colors = ft.Colors.GREY_800
+    color: ft.Colors = ft.Colors.ORANGE_200
 
 
 class CalculatorApp(ft.Column):
@@ -74,19 +74,20 @@ class CalculatorApp(ft.Column):
         self.new_input = True
 
         # Display text for the full expression (above the result)
-        self.expression_display = ft.Text(value="", color=ft.Colors.WHITE_54, size=20, text_align=ft.TextAlign.RIGHT)
+        self.expression_display = ft.Text(value="", color=ft.Colors.WHITE_54, size=22, text_align=ft.TextAlign.RIGHT)
 
         # Display text for the result
-        self.result = ft.Text(value="0", color=ft.Colors.WHITE, size=40)
+        self.result = ft.Text(value="0", color=ft.Colors.WHITE, size=48)
 
         # Calculator layout
         self.controls = [
             ft.Container(
-                width=350,
+                width=380,
                 bgcolor=ft.Colors.BLACK,
                 border_radius=20,
-                padding=20,
+                padding=ft.Padding.only(left=12, right=12, top=20, bottom=12),
                 content=ft.Column(
+                    spacing=8,
                     controls=[
                         # Expression display row (above result), aligned to the right
                         ft.Row(
@@ -99,7 +100,7 @@ class CalculatorApp(ft.Column):
                             alignment=ft.MainAxisAlignment.END
                         ),
                         # Row A: √, n!, mod, rand
-                        ft.Row(controls=[
+                        ft.Row(spacing=8, controls=[
                             ExtraActionButton(
                                 content="√", on_click=self.button_clicked),
                             ExtraActionButton(
@@ -110,7 +111,7 @@ class CalculatorApp(ft.Column):
                                 content="rand", on_click=self.button_clicked),
                         ]),
                         # Row B: CE, ⬅️, (, )
-                        ft.Row(controls=[
+                        ft.Row(spacing=8, controls=[
                             ExtraActionButton(
                                 content="CE", on_click=self.button_clicked),
                             ExtraActionButton(
@@ -121,7 +122,7 @@ class CalculatorApp(ft.Column):
                                 content=")", on_click=self.button_clicked),
                         ]),
                         # Row 1: AC, +/-, %, /
-                        ft.Row(controls=[
+                        ft.Row(spacing=8, controls=[
                             ExtraActionButton(
                                 content="AC", on_click=self.button_clicked),
                             ExtraActionButton(
@@ -132,7 +133,7 @@ class CalculatorApp(ft.Column):
                                 content="/", on_click=self.button_clicked),
                         ]),
                         # Row 2: 7, 8, 9, *
-                        ft.Row(controls=[
+                        ft.Row(spacing=8, controls=[
                             DigitButton(
                                 content="7", on_click=self.button_clicked),
                             DigitButton(
@@ -143,7 +144,7 @@ class CalculatorApp(ft.Column):
                                 content="*", on_click=self.button_clicked),
                         ]),
                         # Row 3: 4, 5, 6, -
-                        ft.Row(controls=[
+                        ft.Row(spacing=8, controls=[
                             DigitButton(
                                 content="4", on_click=self.button_clicked),
                             DigitButton(
@@ -154,7 +155,7 @@ class CalculatorApp(ft.Column):
                                 content="-", on_click=self.button_clicked),
                         ]),
                         # Row 4: 1, 2, 3, +
-                        ft.Row(controls=[
+                        ft.Row(spacing=8, controls=[
                             DigitButton(
                                 content="1", on_click=self.button_clicked),
                             DigitButton(
@@ -165,7 +166,7 @@ class CalculatorApp(ft.Column):
                                 content="+", on_click=self.button_clicked),
                         ]),
                         # Row 5: 0 (double width), ., =
-                        ft.Row(controls=[
+                        ft.Row(spacing=8, controls=[
                             DigitButton(content="0", expand=2,
                                         on_click=self.button_clicked),
                             DigitButton(
