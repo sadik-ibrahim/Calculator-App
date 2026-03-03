@@ -262,7 +262,8 @@ class CalculatorApp(ft.Column):
                         ]),
                     ]
                 )
-            )
+            ),
+            self.history_panel,
         ]
 
     def button_clicked(self, e):
@@ -368,7 +369,10 @@ class CalculatorApp(ft.Column):
             self.update()
 
     def toggle_history(self, _):
-        pass
+        showing = not self.history_panel.visible
+        self.history_panel.visible = showing
+        self.controls[0].visible = not showing
+        self.update()
 
 
 def main(page: ft.Page):
