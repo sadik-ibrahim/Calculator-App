@@ -98,6 +98,17 @@ class CalculatorApp(ft.Column):
                     expand=True if fullscreen else None,
                     spacing=8,
                     controls=[
+                        # History toggle button, top-right
+                        ft.Row(
+                            controls=[
+                                ft.IconButton(
+                                    icon=ft.Icons.HISTORY,
+                                    icon_color=ft.Colors.WHITE,
+                                    on_click=self.toggle_history,
+                                )
+                            ],
+                            alignment=ft.MainAxisAlignment.END,
+                        ),
                         # Spacer: pushes display and buttons to the bottom on fullscreen
                         ft.Container(expand=True if fullscreen else None),
                         # Expression display row (above result), aligned to the right
@@ -291,6 +302,9 @@ class CalculatorApp(ft.Column):
             self.expression_display.value = self.expression
             self.result.value = self.expression
             self.update()
+
+    def toggle_history(self, _):
+        pass
 
 
 def main(page: ft.Page):
