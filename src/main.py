@@ -1,5 +1,7 @@
 import math
 import random
+from dataclasses import dataclass
+from datetime import datetime
 
 import flet as ft
 from sympy import sympify
@@ -62,6 +64,42 @@ class ActionButton(CalcButton):
 class ExtraActionButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.GREY_800
     color: ft.Colors = ft.Colors.ORANGE_200
+
+
+@dataclass
+class HistoryEntry:
+    index: int
+    timestamp: datetime
+    expression: str
+    result: str
+
+
+class HistoryEntryView(ft.Container):
+    def __init__(self, entry: HistoryEntry, on_delete, on_copy):
+        super().__init__()
+        self.bgcolor = ft.Colors.GREY_900
+        self.border_radius = 8
+        self.padding = 12
+        self.content = ft.Column(
+            spacing=4,
+            controls=[
+                ft.Row(
+                    controls=[
+                        ft.Text(f"#{entry.index}", color=ft.Colors.WHITE_54, size=12),
+                        ft.Text(entry.timestamp.strftime("%d/%m %H:%M"), color=ft.Colors.WHITE_54, size=12),
+                    ],
+                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                ),
+                ft.Text(entry.expression, color=ft.Colors.WHITE_54, size=14),
+                ft.Row(
+                    controls=[
+                        ft.Text(entry.result, color=ft.Colors.WHITE, size=20, expand=True),
+                        ft.IconButton(icon=ft.Icons.CONTENT_COPY, icon_color=ft.Colors.ORANGE_200, icon_size=20, on_click=on_copy),
+                        ft.IconButton(icon=ft.Icons.DELETE_OUTLINE, icon_color=ft.Colors.ORANGE_200, icon_size=20, on_click=on_delete),
+                    ],
+                ),
+            ],
+        )
 
 
 class CalculatorApp(ft.Column):
