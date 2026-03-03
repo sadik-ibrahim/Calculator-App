@@ -118,6 +118,32 @@ class CalculatorApp(ft.Column):
         # Flag to indicate if a new calculation is starting
         self.new_input = True
 
+        # History state
+        self.history: list[HistoryEntry] = []
+        self.next_index = 1
+        self.history_list = ft.Column(spacing=8, scroll=ft.ScrollMode.AUTO, expand=True)
+        self.history_panel = ft.Container(
+            expand=True if fullscreen else None,
+            width=None if fullscreen else 380,
+            bgcolor=ft.Colors.BLACK,
+            border_radius=None if fullscreen else 20,
+            padding=ft.Padding.only(left=12, right=12, top=20, bottom=70 if fullscreen else 12),
+            visible=False,
+            content=ft.Column(
+                expand=True,
+                controls=[
+                    ft.Row(
+                        controls=[
+                            ft.Text("Histórico", color=ft.Colors.WHITE, size=24),
+                            ft.IconButton(icon=ft.Icons.CLOSE, icon_color=ft.Colors.WHITE, on_click=self.toggle_history),
+                        ],
+                        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                    ),
+                    self.history_list,
+                ],
+            ),
+        )
+
         # Display text for the full expression (above the result)
         self.expression_display = ft.Text(value="", color=ft.Colors.WHITE_54, size=22, text_align=ft.TextAlign.RIGHT)
 
