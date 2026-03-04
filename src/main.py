@@ -67,15 +67,15 @@ class ExtraActionButton(CalcButton):
 
 
 @dataclass
-class HistoryEntry:
+class HistoryRecord:
     index: int
     timestamp: datetime
     expression: str
     result: str
 
 
-class HistoryEntryView(ft.Container):
-    def __init__(self, entry: HistoryEntry, on_delete, on_copy):
+class HistoryRecordView(ft.Container):
+    def __init__(self, entry: HistoryRecord, on_delete, on_copy):
         super().__init__()
         self.bgcolor = ft.Colors.GREY_900
         self.border_radius = 8
@@ -119,7 +119,7 @@ class CalculatorApp(ft.Column):
         self.new_input = True
 
         # History state
-        self.history: list[HistoryEntry] = []
+        self.history: list[HistoryRecord] = []
         self.next_index = 1
         self.history_list = ft.Column(spacing=8, scroll=ft.ScrollMode.AUTO, expand=True)
         self.history_panel = ft.Container(
