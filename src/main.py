@@ -274,30 +274,35 @@ class CalculatorApp(ft.Column):
             self.new_input = True
             self.expression_display.value = ""
             self.result.value = "0"
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "CE":
             self.expression = ""
             self.new_input = True
             self.result.value = "0"
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "⬅️":
             self.expression = self.expression[0:-1]
             self.new_input = False
             self.expression_display.value = self.expression
             self.result.value = self.expression
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data in ["(", ")"]:
             self.expression += data
             self.expression_display.value = self.expression
             self.result.value = self.expression
             self.new_input = False
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data in ["+", "-", "*", "/"]:
             self.expression += data
             self.expression_display.value = self.expression
             self.result.value = self.expression
             self.new_input = False
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "=":
             expression_before_equals = self.expression
             try:
@@ -310,19 +315,22 @@ class CalculatorApp(ft.Column):
             self.new_input = True
             if equals != "Erro":
                 self.add_to_history(expression_before_equals, equals)
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "+/-":
             self.expression = f"-({self.expression})"
             self.expression_display.value = self.expression
             self.result.value = self.expression
             self.new_input = False
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "%":
             self.expression = format_result(sympify(f"({self.expression})/100"))
             self.expression_display.value = self.expression
             self.result.value = add_thousand_separator(self.expression)
             self.new_input = False
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "√":
             try:
                 result = format_result(sympify(f"sqrt({self.expression})"))
@@ -334,7 +342,8 @@ class CalculatorApp(ft.Column):
             self.expression = result
             self.result.value = add_thousand_separator(result)
             self.new_input = True
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "n!":
             try:
                 result = format_result(sympify(f"factorial({self.expression})"))
@@ -346,7 +355,8 @@ class CalculatorApp(ft.Column):
             self.expression = result
             self.result.value = add_thousand_separator(result)
             self.new_input = True
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "mod":
             try:
                 result = format_result(sympify(f"Abs({self.expression})"))
@@ -358,14 +368,16 @@ class CalculatorApp(ft.Column):
             self.expression = result
             self.result.value = add_thousand_separator(result)
             self.new_input = True
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         elif data == "rand":
             result = format_result(random.random())
             self.expression = result
             self.expression_display.value = "rand"
             self.result.value = add_thousand_separator(result)
             self.new_input = True
-            self.update()
+            self.expression_display.update()
+            self.result.update()
         else:   #If number or Decimal point
             if self.new_input:
                 self.expression = data
@@ -374,12 +386,15 @@ class CalculatorApp(ft.Column):
                 self.expression += data
             self.expression_display.value = self.expression
             self.result.value = self.expression
-            self.update()
+            self.expression_display.update()
+            self.result.update()
 
     def toggle_history(self, _):
         showing = not self.history_panel.visible
         self.history_panel.visible = showing
         self.controls[0].visible = not showing
+        if showing:
+            self.history_list.update()
         self.update()
 
     def add_to_history(self, expression: str, result: str):
@@ -410,7 +425,7 @@ class CalculatorApp(ft.Column):
             self.history.pop(0)
             self.history_list.controls.pop()
 
-        if self.history_list.page:
+        if self.history_panel.visible:
             self.history_list.update()
 
     def _delete_entry(self, entry: HistoryRecord):
