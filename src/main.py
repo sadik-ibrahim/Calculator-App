@@ -374,6 +374,53 @@ class CalculatorApp(ft.Column):
         self.controls[0].visible = not showing
         self.update()
 
+    def add_to_history(self, expression: str, result: str):
+        entry = HistoryRecord(
+            index=self.next_index,
+            timestamp=datetime.now(),
+            expression=expression,
+            result=result,
+        )
+        self.next_index += 1
+        self.history.append(entry)
+
+        # Insert new entry at the top
+        def on_delete(_):
+            self._delete_entry(entry)
+
+        def on_copy(_):
+            self._copy_result(entry)
+
+        self.history_list.controls.insert(0, HistoryRecordView(
+            entry,
+            on_delete=on_delete,
+            on_copy=on_copy,
+        ))
+
+        # Auto-delete oldest when over 10 entries
+        if len(self.history) > 10:
+            self.history.pop(0)
+            self.history_list.controls.pop()
+
+        if self.history_list.page:
+            self.history_list.update()
+
+    def _delete_entry(self, entry: HistoryRecord):
+        idx = self.history.index(entry)
+        control_idx = len(self.history) - 1 - idx
+        self.history.remove(entry)
+        self.history_list.controls.pop(control_idx)
+        self.history_list.update()
+
+    def _copy_result(self, entry: HistoryRecord):
+        async def do_copy():
+            try:
+                await ft.Clipboard().set(entry.result)
+                self.page.show_dialog(ft.SnackBar(ft.Text("Resultado copiado!")))
+            except Exception:
+                self.page.show_dialog(ft.SnackBar(ft.Text("Não foi possível copiar.")))
+        self.page.run_task(do_copy)
+
 
 def main(page: ft.Page):
     mobile = page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]
