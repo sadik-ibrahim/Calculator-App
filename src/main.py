@@ -308,6 +308,8 @@ class CalculatorApp(ft.Column):
             self.expression_display.value = expression_before_equals + " ="
             self.result.value = add_thousand_separator(equals)
             self.new_input = True
+            if equals != "Erro":
+                self.add_to_history(expression_before_equals, equals)
             self.update()
         elif data == "+/-":
             self.expression = f"-({self.expression})"
@@ -327,6 +329,8 @@ class CalculatorApp(ft.Column):
             except Exception:
                 result = "Erro"
             self.expression_display.value = f"√({self.expression})"
+            if result != "Erro":
+                self.add_to_history(f"√({self.expression})", result)
             self.expression = result
             self.result.value = add_thousand_separator(result)
             self.new_input = True
@@ -337,6 +341,8 @@ class CalculatorApp(ft.Column):
             except Exception:
                 result = "Erro"
             self.expression_display.value = f"({self.expression})!"
+            if result != "Erro":
+                self.add_to_history(f"({self.expression})!", result)
             self.expression = result
             self.result.value = add_thousand_separator(result)
             self.new_input = True
@@ -347,6 +353,8 @@ class CalculatorApp(ft.Column):
             except Exception:
                 result = "Erro"
             self.expression_display.value = f"|{self.expression}|"
+            if result != "Erro":
+                self.add_to_history(f"|{self.expression}|", result)
             self.expression = result
             self.result.value = add_thousand_separator(result)
             self.new_input = True
