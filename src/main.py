@@ -427,6 +427,28 @@ class CalculatorApp(ft.Column):
             self.history_list.update()
         self._save_history()
 
+    def _load_history(self):
+        async def do_load():
+            raw = await ft.SharedPreferences().get("calc.history")
+            if not raw:
+                return
+            data = json.loads(raw)
+            for item in data:
+                entry = HistoryRecord(
+                    index=item["index"],
+                    timestamp=datetime.fromisoformat(item["timestamp"]),
+                    expression=item["expression"],
+                    result=item["result"],
+                )
+                self.history.append(entry)
+                if entry.index >= self.next_index:
+                    self.next_index = entry.index + 1
+                self.history_list.controls.insert(0, self._make_entry_view(entry))
+        self.page.run_task(do_load)
+
+    def did_mount(self):
+        self._load_history()
+
     def _delete_entry(self, entry: HistoryRecord):
         idx = self.history.index(entry)
         control_idx = len(self.history) - 1 - idx
