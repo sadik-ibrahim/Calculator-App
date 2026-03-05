@@ -104,24 +104,39 @@ class HistoryRecordView(ft.Container):
         super().__init__()
         self.bgcolor = ft.Colors.GREY_900
         self.border_radius = 8
-        self.padding = 12
-        self.content = ft.Column(
-            spacing=4,
+        self.padding = 0
+        self.clip_behavior = ft.ClipBehavior.ANTI_ALIAS
+        self.content = ft.Row(
+            spacing=0,
             controls=[
-                ft.Row(
-                    controls=[
-                        ft.Text(f"#{entry.index}", color=ft.Colors.WHITE_54, size=12),
-                        ft.Text(entry.timestamp.strftime("%d/%m %H:%M"), color=ft.Colors.WHITE_54, size=12),
-                    ],
-                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
-                ),
-                ft.Text(entry.expression, color=ft.Colors.WHITE_54, size=14),
-                ft.Row(
-                    controls=[
-                        ft.Text(entry.result, color=ft.Colors.WHITE, size=20, expand=True),
-                        ft.IconButton(icon=ft.Icons.CONTENT_COPY, icon_color=ft.Colors.ORANGE_200, icon_size=20, on_click=on_copy),
-                        ft.IconButton(icon=ft.Icons.DELETE_OUTLINE, icon_color=ft.Colors.ORANGE_200, icon_size=20, on_click=on_delete),
-                    ],
+                ft.Container(width=4, bgcolor=ft.Colors.DEEP_ORANGE),
+                ft.Container(
+                    expand=True,
+                    padding=ft.Padding.only(left=12, right=4, top=10, bottom=10),
+                    content=ft.Row(
+                        controls=[
+                            ft.Column(
+                                spacing=2,
+                                expand=True,
+                                controls=[
+                                    ft.Text(entry.result, color=ft.Colors.WHITE, size=22),
+                                    ft.Text(entry.expression, color=ft.Colors.WHITE_54, size=13),
+                                    ft.Text(
+                                        f"#{entry.index} · {entry.timestamp.strftime('%d/%m %H:%M')}",
+                                        color=ft.Colors.WHITE_38,
+                                        size=11,
+                                    ),
+                                ],
+                            ),
+                            ft.Column(
+                                spacing=0,
+                                controls=[
+                                    ft.IconButton(icon=ft.Icons.COPY_ALL, icon_color=ft.Colors.ORANGE_200, icon_size=18, on_click=on_copy),
+                                    ft.IconButton(icon=ft.Icons.REMOVE_CIRCLE_OUTLINE, icon_color=ft.Colors.ORANGE_200, icon_size=18, on_click=on_delete),
+                                ],
+                            ),
+                        ],
+                    ),
                 ),
             ],
         )
@@ -219,7 +234,7 @@ class CalculatorApp(ft.Column):
                             ExtraActionButton(
                                 content="mod", on_click=self.button_clicked, height=self._bh),
                             ExtraActionButton(
-                                content="⬅️", on_click=self.button_clicked, height=self._bh),
+                                content="⌫", on_click=self.button_clicked, height=self._bh),
                         ]),
                         # Row B: CE, rand, (, )
                         ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
@@ -307,7 +322,7 @@ class CalculatorApp(ft.Column):
             self.result.value = "0"
             self.expression_display.update()
             self.result.update()
-        elif data == "⬅️":
+        elif data == "⌫":
             self.expression = self.expression[0:-1]
             self.new_input = False
             self.expression_display.value = self.expression
