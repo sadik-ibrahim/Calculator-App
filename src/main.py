@@ -105,6 +105,7 @@ class HistoryRecordView(ft.Container):
         self.bgcolor = ft.Colors.GREY_900
         self.border_radius = 8
         self.padding = 0
+        self.border = ft.Border.all(1, ft.Colors.WHITE_12)
         self.clip_behavior = ft.ClipBehavior.ANTI_ALIAS
         self.content = ft.Row(
             spacing=0,
@@ -174,11 +175,12 @@ class CalculatorApp(ft.Column):
                 controls=[
                     ft.Row(
                         controls=[
-                            ft.Text("Histórico", color=ft.Colors.WHITE, size=24),
+                            ft.Text("Histórico", color=ft.Colors.ORANGE_200, size=24, weight=ft.FontWeight.W_600),
                             ft.IconButton(icon=ft.Icons.CLOSE, icon_color=ft.Colors.WHITE, on_click=self.toggle_history),
                         ],
                         alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                     ),
+                    ft.Divider(height=1, color=ft.Colors.WHITE_12),
                     self.history_list,
                 ],
             ),
