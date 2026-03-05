@@ -453,10 +453,12 @@ class CalculatorApp(ft.Column):
 
     def _load_history(self):
         async def do_load():
-            raw = await ft.SharedPreferences().get("calc.history")
-            if not raw:
-                return
-            data = json.loads(raw)
+            data = await asyncio.to_thread(_read_parquet, PARQUET_PATH)
+            if not data:
+                raw = await ft.SharedPreferences().get("calc.history")
+                if not raw:
+                    return
+                data = json.loads(raw)
             for item in data:
                 entry = HistoryRecord(
                     index=item["index"],
@@ -501,6 +503,10 @@ class CalculatorApp(ft.Column):
                     "result": entry.result,
                 })
             await ft.SharedPreferences().set("calc.history", json.dumps(data))
+            try:
+                await asyncio.to_thread(_write_parquet, data, PARQUET_PATH)
+            except Exception:
+                pass
         self.page.run_task(do_save)
 
 
