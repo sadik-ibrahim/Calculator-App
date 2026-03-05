@@ -1,3 +1,4 @@
+import json
 import math
 import random
 from dataclasses import dataclass
@@ -397,6 +398,15 @@ class CalculatorApp(ft.Column):
             self.history_list.update()
         self.update()
 
+    def _make_entry_view(self, entry: HistoryRecord) -> HistoryRecordView:
+        def on_delete(_):
+            self._delete_entry(entry)
+
+        def on_copy(_):
+            self._copy_result(entry)
+
+        return HistoryRecordView(entry, on_delete=on_delete, on_copy=on_copy)
+
     def add_to_history(self, expression: str, result: str):
         entry = HistoryRecord(
             index=self.next_index,
@@ -406,19 +416,7 @@ class CalculatorApp(ft.Column):
         )
         self.next_index += 1
         self.history.append(entry)
-
-        # Insert new entry at the top
-        def on_delete(_):
-            self._delete_entry(entry)
-
-        def on_copy(_):
-            self._copy_result(entry)
-
-        self.history_list.controls.insert(0, HistoryRecordView(
-            entry,
-            on_delete=on_delete,
-            on_copy=on_copy,
-        ))
+        self.history_list.controls.insert(0, self._make_entry_view(entry))
 
         # Auto-delete oldest when over 10 entries
         if len(self.history) > 10:
@@ -427,6 +425,7 @@ class CalculatorApp(ft.Column):
 
         if self.history_panel.visible:
             self.history_list.update()
+        self._save_history()
 
     def _delete_entry(self, entry: HistoryRecord):
         idx = self.history.index(entry)
@@ -434,6 +433,7 @@ class CalculatorApp(ft.Column):
         self.history.remove(entry)
         self.history_list.controls.pop(control_idx)
         self.history_list.update()
+        self._save_history()
 
     def _copy_result(self, entry: HistoryRecord):
         async def do_copy():
@@ -443,6 +443,19 @@ class CalculatorApp(ft.Column):
             except Exception:
                 self.page.show_dialog(ft.SnackBar(ft.Text("Não foi possível copiar.")))
         self.page.run_task(do_copy)
+
+    def _save_history(self):
+        async def do_save():
+            data = []
+            for entry in self.history:
+                data.append({
+                    "index": entry.index,
+                    "timestamp": entry.timestamp.isoformat(),
+                    "expression": entry.expression,
+                    "result": entry.result,
+                })
+            await ft.SharedPreferences().set("calc.history", json.dumps(data))
+        self.page.run_task(do_save)
 
 
 def main(page: ft.Page):
