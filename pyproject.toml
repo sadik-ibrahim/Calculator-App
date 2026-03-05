@@ -8,6 +8,7 @@ authors = [
     { name = "Flet developer", email = "you@example.com" }
 ]
 dependencies = [
+    "duckdb>=1.4.4",
     "flet>=0.80.5",
     "sympy>=1.14.0",
 ]

@@ -1,11 +1,35 @@
+import asyncio
 import json
 import math
 import random
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 
+import duckdb
 import flet as ft
 from sympy import sympify
+
+PARQUET_PATH = Path.home() / ".tp1_calculadora" / "history.parquet"
+
+
+def _write_parquet(data: list[dict], path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect()
+    con.execute("CREATE TABLE h (idx INT, timestamp VARCHAR, expression VARCHAR, result VARCHAR)")
+    rows = [(d["index"], d["timestamp"], d["expression"], d["result"]) for d in data]
+    con.executemany("INSERT INTO h VALUES (?, ?, ?, ?)", rows)
+    con.execute(f"COPY h TO '{path.as_posix()}' (FORMAT PARQUET)")
+    con.close()
+
+
+def _read_parquet(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    con = duckdb.connect()
+    rows = con.execute(f"SELECT * FROM read_parquet('{path.as_posix()}') ORDER BY idx").fetchall()
+    con.close()
+    return [{"index": r[0], "timestamp": r[1], "expression": r[2], "result": r[3]} for r in rows]
 
 
 def format_result(value):
