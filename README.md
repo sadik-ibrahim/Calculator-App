@@ -1,61 +1,68 @@
-# Tp1Calculadora app
+# Calculadora — TP1
 
-## Run the app
+Aplicação de calculadora multiplataforma desenvolvida em Python com Flet, disponível como app desktop, web e mobile.
 
-### uv
+**Demo ao vivo:** [replit.com/@sgibrahim123/Calculator-App](https://replit.com/@sgibrahim123/Calculator-App)
 
-Run as a desktop app:
+---
 
+## Funcionalidades
+
+- Operações básicas: `+`, `-`, `*`, `/`
+- Funções científicas: raiz quadrada (`√`), fatorial (`n!`), módulo (`mod`)
+- Suporte a parênteses e expressões compostas
+- Número aleatório (`rand`)
+- Histórico de cálculos com cópia e eliminação
+- Persistência do histórico com SharedPreferences e Apache Parquet (DuckDB)
+- Interface adaptada a mobile (ecrã inteiro em Android/iOS)
+
+---
+
+## Stack
+
+| | |
+|---|---|
+| Framework | [Flet](https://flet.dev) (Flutter via Python) |
+| Linguagem | Python 3.12 |
+| Package manager | [uv](https://github.com/astral-sh/uv) |
+| Storage | SharedPreferences + DuckDB + Apache Parquet |
+| Deploy | Replit |
+
+---
+
+## Correr localmente
+
+**Desktop:**
 ```
 uv run flet run
 ```
 
-Run as a web app:
-
+**Web:**
 ```
 uv run flet run --web
 ```
 
-For more details on running the app, refer to the [Getting Started Guide](https://docs.flet.dev/).
-
-## Build the app
-
-### Android
-
+**Android:**
 ```
 flet build apk -v
 ```
 
-For more details on building and signing `.apk` or `.aab`, refer to the [Android Packaging Guide](https://docs.flet.dev/publish/android/).
-
-### iOS
-
-```
-flet build ipa -v
-```
-
-For more details on building and signing `.ipa`, refer to the [iOS Packaging Guide](https://docs.flet.dev/publish/ios/).
-
-### macOS
-
-```
-flet build macos -v
-```
-
-For more details on building macOS package, refer to the [macOS Packaging Guide](https://docs.flet.dev/publish/macos/).
-
-### Linux
-
-```
-flet build linux -v
-```
-
-For more details on building Linux package, refer to the [Linux Packaging Guide](https://docs.flet.dev/publish/linux/).
-
-### Windows
-
+**Windows:**
 ```
 flet build windows -v
 ```
 
-For more details on building Windows package, refer to the [Windows Packaging Guide](https://docs.flet.dev/publish/windows/).
+---
+
+## Estrutura
+
+```
+TP1_Calculadora/
+├── src/
+│   └── main.py        # Aplicação completa
+├── assets/
+│   ├── favicon.png
+│   └── icons/
+│       └── loading-animation.png
+└── pyproject.toml
+```
