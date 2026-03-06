@@ -536,4 +536,4 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    ft.run(main, assets_dir="../assets")
+    ft.run(main, assets_dir="../assets", view=ft.AppView.WEB_BROWSER)
