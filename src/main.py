@@ -214,7 +214,7 @@ class CalculatorApp(ft.Column):
                 width=None if fullscreen else 380,
                 bgcolor=ft.Colors.BLACK,
                 border_radius=None if fullscreen else 20,
-                padding=ft.Padding.only(left=12, right=12, top=20, bottom=70 if fullscreen else 80),
+                padding=ft.Padding.only(left=12, right=12, top=20, bottom=70 if fullscreen else 12),
                 content=ft.Column(
                     expand=True if fullscreen else None,
                     spacing=8,
