@@ -1,3 +1,7 @@
 run = "uv run flet run --web --port 5000 --host 0.0.0.0 src/main.py -a src/assets"
 disableInstallBeforeRun = true
 disableGuessImports = true
+
+[[ports]]
+localPort = 5000
+externalPort = 80
