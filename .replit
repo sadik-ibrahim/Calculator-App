@@ -4,7 +4,7 @@ disableGuessImports = true
 
 [nix]
 channel = "stable-24_05"
-packages = ["python312", "uv"]
+packages = ["python312", "uv", "gcc-unwrapped", "zlib"]
 
 [[ports]]
 localPort = 8080
