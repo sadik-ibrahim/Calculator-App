@@ -11,10 +11,13 @@ Cross-platform calculator app built in Python with Flet, available as a desktop,
 - Basic operations: `+`, `-`, `*`, `/`
 - Scientific functions: square root (`√`), factorial (`n!`), modulus (`mod`)
 - Parentheses and compound expressions
+- Percentage (`%`) and sign toggle (`+/-`)
 - Random number generator (`rand`)
-- Calculation history with copy and delete
+- Calculation history with copy and delete (persists across sessions)
 - History persistence with SharedPreferences and Apache Parquet (DuckDB)
-- Mobile-optimised layout (fullscreen on Android/iOS)
+- Tap on result to copy to clipboard
+- Auto font size — result shrinks automatically for long numbers
+- Cross-platform card layout (desktop, web, mobile)
 
 ---
 
