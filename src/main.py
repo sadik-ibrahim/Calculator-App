@@ -530,20 +530,16 @@ class CalculatorApp(ft.Column):
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 def main(page: ft.Page):
-    # On mobile: fullscreen with no padding and black background
+    # Web always uses the card layout (fullscreen=False) so the browser chrome
+    # can never overlap the buttons. Scroll is enabled so the card is always reachable.
     mobile = page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]
+    page.scroll = ft.ScrollMode.AUTO
     if mobile:
-        # Keep 130px at the bottom so browser chrome (toolbar + nav bar) doesn't overlap buttons.
-        # page.padding shrinks the Flutter layout area, so buttons are physically above the chrome.
-        page.padding = ft.Padding.only(bottom=130)
         page.bgcolor = ft.Colors.BLACK
+        page.padding = 0
     else:
-        # Allow scrolling on web/desktop so browser chrome doesn't hide the bottom row.
-        # The extra bottom padding makes the page taller than the viewport, so the user
-        # can scroll down past the browser navigation bar.
-        page.scroll = ft.ScrollMode.AUTO
         page.padding = ft.Padding.only(bottom=60)
-    page.add(CalculatorApp(fullscreen=mobile))
+    page.add(CalculatorApp(fullscreen=False))
 
 
 if __name__ == "__main__":
