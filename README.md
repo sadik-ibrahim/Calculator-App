@@ -62,10 +62,13 @@ flet build windows -v
 ```
 TP1_Calculadora/
 ├── src/
-│   ├── main.py        # Full application
+│   ├── main.py              # Full application
 │   └── assets/
 │       ├── favicon.png
+│       ├── icon.png
+│       ├── splash_android.png
 │       └── icons/
 │           └── loading-animation.png
-└── pyproject.toml
+├── pyproject.toml
+└── uv.lock
 ```
