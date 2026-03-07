@@ -75,7 +75,6 @@ def add_thousand_separator(s):
 @ft.control
 class CalcButton(ft.Button):
     expand: int = 1
-    pass
 
 @ft.control
 class DigitButton(CalcButton):
@@ -222,7 +221,7 @@ class CalculatorApp(ft.Column):
                             alignment=ft.MainAxisAlignment.END,
                         ),
                         ft.Row(controls=[self.expression_display], alignment=ft.MainAxisAlignment.END),
-                        ft.Row(controls=[self.result], alignment=ft.MainAxisAlignment.END),
+                        ft.Row(controls=[ft.Container(content=self.result, on_click=self._copy_current_result)], alignment=ft.MainAxisAlignment.END),
                         # Row A: scientific functions and backspace
                         ft.Row(spacing=8, controls=[
                             ExtraActionButton(content="√", on_click=self.button_clicked),
@@ -286,12 +285,10 @@ class CalculatorApp(ft.Column):
             self.expression_display.update()
             self.result.update()
         elif data == "CE":
-            # Clear only the current expression, keep history
+            # Clear current input, keep expression display
             self.expression = ""
             self.new_input = True
-            self.expression_display.value = ""
             self.result.value = "0"
-            self.expression_display.update()
             self.result.update()
         elif data == "⌫":
             # Remove last character from expression
@@ -400,6 +397,15 @@ class CalculatorApp(ft.Column):
             self.result.value = self.expression
             self.expression_display.update()
             self.result.update()
+
+    def _copy_current_result(self, _):
+        async def do_copy():
+            try:
+                await ft.Clipboard().set(self.result.value)
+                self.page.show_dialog(ft.SnackBar(ft.Text("Resultado copiado!")))
+            except Exception:
+                pass
+        self.page.run_task(do_copy)
 
     def toggle_history(self, _):
         # Toggle between the calculator and the history panel
