@@ -283,13 +283,13 @@ class CalculatorApp(ft.Column):
             self.expression_display.value = ""
             self.result.value = "0"
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "CE":
             # Clear current input, keep expression display
             self.expression = ""
             self.new_input = True
             self.result.value = "0"
-            self.result.update()
+            self._refresh_result()
         elif data == "⌫":
             # Remove last character from expression
             self.expression = self.expression[0:-1]
@@ -297,14 +297,14 @@ class CalculatorApp(ft.Column):
             self.expression_display.value = self.expression
             self.result.value = self.expression
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data in ["(", ")", "+", "-", "*", "/"]:
             self.expression += data
             self.expression_display.value = self.expression
             self.result.value = self.expression
             self.new_input = False
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "=":
             # Evaluate the expression with SymPy and save to history
             expression_before_equals = self.expression
@@ -319,7 +319,7 @@ class CalculatorApp(ft.Column):
             if equals != "Erro":
                 self.add_to_history(expression_before_equals, equals)
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "+/-":
             # Negate the current expression
             self.expression = f"-({self.expression})"
@@ -327,7 +327,7 @@ class CalculatorApp(ft.Column):
             self.result.value = self.expression
             self.new_input = False
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "%":
             # Convert to percentage (divide by 100)
             self.expression = format_result(sympify(f"({self.expression})/100"))
@@ -335,7 +335,7 @@ class CalculatorApp(ft.Column):
             self.result.value = add_thousand_separator(self.expression)
             self.new_input = False
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "√":
             try:
                 result = format_result(sympify(f"sqrt({self.expression})"))
@@ -348,7 +348,7 @@ class CalculatorApp(ft.Column):
             self.result.value = add_thousand_separator(result)
             self.new_input = True
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "n!":
             try:
                 result = format_result(sympify(f"factorial({self.expression})"))
@@ -361,7 +361,7 @@ class CalculatorApp(ft.Column):
             self.result.value = add_thousand_separator(result)
             self.new_input = True
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "mod":
             # Absolute value (modulus)
             try:
@@ -375,7 +375,7 @@ class CalculatorApp(ft.Column):
             self.result.value = add_thousand_separator(result)
             self.new_input = True
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         elif data == "rand":
             # Generate a random number between 0 and 1
             result = format_result(random.random())
@@ -384,7 +384,7 @@ class CalculatorApp(ft.Column):
             self.result.value = add_thousand_separator(result)
             self.new_input = True
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
         else:
             # Digit or decimal point
             if self.new_input:
@@ -396,7 +396,12 @@ class CalculatorApp(ft.Column):
             self.expression_display.value = self.expression
             self.result.value = self.expression
             self.expression_display.update()
-            self.result.update()
+            self._refresh_result()
+
+    def _refresh_result(self):
+        n = len(self.result.value)
+        self.result.size = 48 if n <= 9 else 36 if n <= 13 else 24
+        self.result.update()
 
     def _copy_current_result(self, _):
         async def do_copy():
