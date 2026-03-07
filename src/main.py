@@ -543,6 +543,15 @@ def main(page: ft.Page):
         page.padding = ft.Padding.only(bottom=60)
     page.add(CalculatorApp(fullscreen=mobile))
 
+    # On web, prevent the browser from intercepting touch events (e.g. Android swipe gestures)
+    # so that taps on the bottom button rows reach the Flutter canvas.
+    async def fix_touch():
+        await page.evaluate_js(
+            "var p = document.querySelector('flt-glass-pane') || document.body;"
+            "p.style.touchAction = 'none';"
+        )
+    page.run_task(fix_touch)
+
 
 if __name__ == "__main__":
     ft.run(main, view=ft.AppView.WEB_BROWSER, host="0.0.0.0", port=8080)
