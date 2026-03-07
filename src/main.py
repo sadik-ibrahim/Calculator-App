@@ -183,7 +183,7 @@ class CalculatorApp(ft.Column):
             width=None if fullscreen else 380,
             bgcolor=ft.Colors.BLACK,
             border_radius=None if fullscreen else 20,
-            padding=ft.Padding.only(left=12, right=12, top=20, bottom=70 if fullscreen else 12),
+            padding=ft.Padding.only(left=12, right=12, top=20, bottom=90 if fullscreen else 12),
             visible=False,
             content=ft.Column(
                 expand=True,
@@ -214,7 +214,7 @@ class CalculatorApp(ft.Column):
                 width=None if fullscreen else 380,
                 bgcolor=ft.Colors.BLACK,
                 border_radius=None if fullscreen else 20,
-                padding=ft.Padding.only(left=12, right=12, top=20, bottom=70 if fullscreen else 12),
+                padding=ft.Padding.only(left=12, right=12, top=20, bottom=90 if fullscreen else 12),
                 content=ft.Column(
                     expand=True if fullscreen else None,
                     spacing=8,
@@ -540,7 +540,7 @@ def main(page: ft.Page):
         # The extra bottom padding makes the page taller than the viewport, so the user
         # can scroll down past the browser navigation bar.
         page.scroll = ft.ScrollMode.AUTO
-        page.padding = ft.Padding.only(bottom=20)
+        page.padding = ft.Padding.only(bottom=60)
     page.add(CalculatorApp(fullscreen=mobile))
 
 
