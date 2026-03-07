@@ -8,7 +8,6 @@ packages = ["python312", "uv", "gcc-unwrapped", "zlib"]
 
 [[ports]]
 localPort = 8080
-externalPort = 80
 
 [deployment]
 deploymentTarget = "cloudrun"
