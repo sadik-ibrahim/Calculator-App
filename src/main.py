@@ -183,7 +183,7 @@ class CalculatorApp(ft.Column):
             width=None if fullscreen else 380,
             bgcolor=ft.Colors.BLACK,
             border_radius=None if fullscreen else 20,
-            padding=ft.Padding.only(left=12, right=12, top=20, bottom=90 if fullscreen else 12),
+            padding=ft.Padding.only(left=12, right=12, top=20, bottom=130 if fullscreen else 12),
             visible=False,
             content=ft.Column(
                 expand=True,
@@ -214,7 +214,7 @@ class CalculatorApp(ft.Column):
                 width=None if fullscreen else 380,
                 bgcolor=ft.Colors.BLACK,
                 border_radius=None if fullscreen else 20,
-                padding=ft.Padding.only(left=12, right=12, top=20, bottom=90 if fullscreen else 12),
+                padding=ft.Padding.only(left=12, right=12, top=20, bottom=130 if fullscreen else 12),
                 content=ft.Column(
                     expand=True if fullscreen else None,
                     spacing=8,
@@ -532,7 +532,6 @@ class CalculatorApp(ft.Column):
 def main(page: ft.Page):
     # On mobile: fullscreen with no padding and black background
     mobile = page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]
-    page.title = f"plat={page.platform} mobile={mobile}"  # DEBUG — remove after
     if mobile:
         page.padding = 0
         page.bgcolor = ft.Colors.BLACK
