@@ -1,22 +1,24 @@
-# Calculator - TP1
+# Calculator — TP1
 
-Cross-platform calculator app built in Python with Flet, available as a desktop, web and mobile app.
+Cross-platform calculator built in Python with [Flet](https://flet.dev), running natively on desktop, web and mobile.
 
-**Live demo:** [replit.com/@sgibrahim123/Calculator-App](https://calculator-app--sgibrahim123.replit.app)
+[![Live Demo](https://img.shields.io/badge/live%20demo-replit-orange?style=flat-square)](https://calculator-app--sgibrahim123.replit.app)
+[![Python](https://img.shields.io/badge/python-3.12-blue?style=flat-square)](https://python.org)
+[![Flet](https://img.shields.io/badge/flet-latest-purple?style=flat-square)](https://flet.dev)
 
 ---
 
 ## Features
 
 - Basic operations: `+`, `-`, `*`, `/`
-- Scientific functions: square root (`√`), factorial (`n!`), modulus (`mod`)
+- Scientific functions: square root (`√`), factorial (`n!`), absolute value (`mod`)
 - Parentheses and compound expressions
 - Percentage (`%`) and sign toggle (`+/-`)
 - Random number generator (`rand`)
-- Calculation history with copy and delete (persists across sessions)
-- History persistence with SharedPreferences and Apache Parquet (DuckDB)
-- Tap on result to copy to clipboard
-- Auto font size — result shrinks automatically for long numbers
+- Calculation history (last 10) with copy & delete — persists across sessions
+- Dual storage: SharedPreferences + Apache Parquet via DuckDB
+- Tap result to copy to clipboard
+- Auto font size for long numbers
 - Cross-platform card layout (desktop, web, mobile)
 
 ---
@@ -25,35 +27,23 @@ Cross-platform calculator app built in Python with Flet, available as a desktop,
 
 | | |
 |---|---|
-| Framework | [Flet](https://flet.dev) (Flutter via Python) |
+| Framework | [Flet](https://flet.dev) — Flutter UI from Python |
 | Language | Python 3.12 |
 | Package manager | [uv](https://github.com/astral-sh/uv) |
-| Storage | SharedPreferences + DuckDB + Apache Parquet |
-| Deploy | Replit |
+| Math engine | [SymPy](https://www.sympy.org) |
+| Storage | SharedPreferences + [DuckDB](https://duckdb.org) + Apache Parquet |
+| Deploy | [Replit](https://replit.com) |
 
 ---
 
 ## Run locally
 
-**Desktop:**
-```
-uv run flet run
-```
-
-**Web:**
-```
-uv run flet run --web
-```
-
-**Android:**
-```
-flet build apk -v
-```
-
-**Windows:**
-```
-flet build windows -v
-```
+| Platform | Command |
+|---|---|
+| Desktop | `uv run flet run` |
+| Web | `uv run flet run --web` |
+| Android | `flet build apk -v` |
+| Windows | `flet build windows -v` |
 
 ---
 
@@ -62,7 +52,7 @@ flet build windows -v
 ```
 TP1_Calculadora/
 ├── src/
-│   ├── main.py              # Full application
+│   ├── main.py             
 │   └── assets/
 │       ├── favicon.png
 │       ├── icon.png
