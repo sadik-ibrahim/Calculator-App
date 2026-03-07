@@ -2,7 +2,7 @@
 
 Cross-platform calculator app built in Python with Flet, available as a desktop, web and mobile app.
 
-**Live demo:** [replit.com/@sgibrahim123/Calculator-App](https://replit.com/@sgibrahim123/Calculator-App)
+**Live demo:** [replit.com/@sgibrahim123/Calculator-App](https://calculator-app--sgibrahim123.replit.app)
 
 ---
 
