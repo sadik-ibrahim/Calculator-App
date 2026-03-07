@@ -1,4 +1,4 @@
-run = "uv run --python python3.12 flet run --web --port 5000 --host 0.0.0.0 src/main.py -a src/assets"
+run = "uv run --python python3.12 python src/main.py"
 disableInstallBeforeRun = true
 disableGuessImports = true
 
@@ -7,5 +7,5 @@ channel = "stable-24_05"
 packages = ["python312", "uv"]
 
 [[ports]]
-localPort = 5000
+localPort = 8080
 externalPort = 80
