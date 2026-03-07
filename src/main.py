@@ -532,6 +532,7 @@ class CalculatorApp(ft.Column):
 def main(page: ft.Page):
     # On mobile: fullscreen with no padding and black background
     mobile = page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]
+    page.title = f"plat={page.platform} mobile={mobile}"  # DEBUG — remove after
     if mobile:
         page.padding = 0
         page.bgcolor = ft.Colors.BLACK
