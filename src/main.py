@@ -183,7 +183,7 @@ class CalculatorApp(ft.Column):
             width=None if fullscreen else 380,
             bgcolor=ft.Colors.BLACK,
             border_radius=None if fullscreen else 20,
-            padding=ft.Padding.only(left=12, right=12, top=20, bottom=130 if fullscreen else 12),
+            padding=ft.Padding.only(left=12, right=12, top=20, bottom=12),
             visible=False,
             content=ft.Column(
                 expand=True,
@@ -214,7 +214,7 @@ class CalculatorApp(ft.Column):
                 width=None if fullscreen else 380,
                 bgcolor=ft.Colors.BLACK,
                 border_radius=None if fullscreen else 20,
-                padding=ft.Padding.only(left=12, right=12, top=20, bottom=130 if fullscreen else 12),
+                padding=ft.Padding.only(left=12, right=12, top=20, bottom=12),
                 content=ft.Column(
                     expand=True if fullscreen else None,
                     spacing=8,
@@ -533,7 +533,9 @@ def main(page: ft.Page):
     # On mobile: fullscreen with no padding and black background
     mobile = page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]
     if mobile:
-        page.padding = 0
+        # Keep 130px at the bottom so browser chrome (toolbar + nav bar) doesn't overlap buttons.
+        # page.padding shrinks the Flutter layout area, so buttons are physically above the chrome.
+        page.padding = ft.Padding.only(bottom=130)
         page.bgcolor = ft.Colors.BLACK
     else:
         # Allow scrolling on web/desktop so browser chrome doesn't hide the bottom row.
@@ -542,15 +544,6 @@ def main(page: ft.Page):
         page.scroll = ft.ScrollMode.AUTO
         page.padding = ft.Padding.only(bottom=60)
     page.add(CalculatorApp(fullscreen=mobile))
-
-    # On web, prevent the browser from intercepting touch events (e.g. Android swipe gestures)
-    # so that taps on the bottom button rows reach the Flutter canvas.
-    async def fix_touch():
-        await page.evaluate_js(
-            "var p = document.querySelector('flt-glass-pane') || document.body;"
-            "p.style.touchAction = 'none';"
-        )
-    page.run_task(fix_touch)
 
 
 if __name__ == "__main__":
