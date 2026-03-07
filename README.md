@@ -59,10 +59,10 @@ flet build windows -v
 ```
 TP1_Calculadora/
 ├── src/
-│   └── main.py        # Full application
-├── assets/
-│   ├── favicon.png
-│   └── icons/
-│       └── loading-animation.png
+│   ├── main.py        # Full application
+│   └── assets/
+│       ├── favicon.png
+│       └── icons/
+│           └── loading-animation.png
 └── pyproject.toml
 ```
