@@ -1,4 +1,4 @@
-run = "python3 src/main.py"
+run = "python src/main.py"
 disableInstallBeforeRun = true
 disableGuessImports = true
 
