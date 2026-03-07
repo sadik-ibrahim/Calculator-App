@@ -535,6 +535,9 @@ def main(page: ft.Page):
     if mobile:
         page.padding = 0
         page.bgcolor = ft.Colors.BLACK
+    else:
+        # Allow scrolling on web/desktop so browser chrome doesn't hide the bottom row
+        page.scroll = ft.ScrollMode.AUTO
     page.add(CalculatorApp(fullscreen=mobile))
 
 
