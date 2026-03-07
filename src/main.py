@@ -536,8 +536,11 @@ def main(page: ft.Page):
         page.padding = 0
         page.bgcolor = ft.Colors.BLACK
     else:
-        # Allow scrolling on web/desktop so browser chrome doesn't hide the bottom row
+        # Allow scrolling on web/desktop so browser chrome doesn't hide the bottom row.
+        # The extra bottom padding makes the page taller than the viewport, so the user
+        # can scroll down past the browser navigation bar.
         page.scroll = ft.ScrollMode.AUTO
+        page.padding = ft.Padding.only(bottom=20)
     page.add(CalculatorApp(fullscreen=mobile))
 
 
