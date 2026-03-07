@@ -9,3 +9,11 @@ packages = ["python312", "uv", "gcc-unwrapped", "zlib"]
 [[ports]]
 localPort = 8080
 externalPort = 80
+
+[deployment]
+deploymentTarget = "cloudrun"
+publicDir = "build"
+run = ["sh", "-c", "uv run --python python3.12 python src/main.py"]
+
+[agent]
+expertMode = true
