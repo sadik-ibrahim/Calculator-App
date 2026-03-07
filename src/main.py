@@ -156,14 +156,8 @@ class HistoryRecordView(ft.Container):
 # ── Main app ──────────────────────────────────────────────────────────────────
 
 class CalculatorApp(ft.Column):
-    def __init__(self, fullscreen=False):
+    def __init__(self):
         super().__init__()
-
-        if fullscreen:
-            self.expand = True
-
-        # Taller buttons on mobile for easier tapping
-        self._bh = 55 if fullscreen else None
 
         # Expression the user is currently building (e.g. "2+3*4")
         self.expression = ""
@@ -179,10 +173,9 @@ class CalculatorApp(ft.Column):
         # History side panel (hidden by default)
         self.history_list = ft.Column(spacing=8, scroll=ft.ScrollMode.AUTO, expand=True)
         self.history_panel = ft.Container(
-            expand=True if fullscreen else None,
-            width=None if fullscreen else 380,
+            width=380,
             bgcolor=ft.Colors.BLACK,
-            border_radius=None if fullscreen else 20,
+            border_radius=20,
             padding=ft.Padding.only(left=12, right=12, top=20, bottom=12),
             visible=False,
             content=ft.Column(
@@ -210,13 +203,11 @@ class CalculatorApp(ft.Column):
         # controls[0] = calculator, controls[1] = history panel
         self.controls = [
             ft.Container(
-                expand=True if fullscreen else None,
-                width=None if fullscreen else 380,
+                width=380,
                 bgcolor=ft.Colors.BLACK,
-                border_radius=None if fullscreen else 20,
+                border_radius=20,
                 padding=ft.Padding.only(left=12, right=12, top=20, bottom=12),
                 content=ft.Column(
-                    expand=True if fullscreen else None,
                     spacing=8,
                     controls=[
                         ft.Row(
@@ -229,53 +220,51 @@ class CalculatorApp(ft.Column):
                             ],
                             alignment=ft.MainAxisAlignment.END,
                         ),
-                        # Flexible spacer: pushes display and buttons to the bottom in fullscreen
-                        ft.Container(expand=True if fullscreen else None),
                         ft.Row(controls=[self.expression_display], alignment=ft.MainAxisAlignment.END),
                         ft.Row(controls=[self.result], alignment=ft.MainAxisAlignment.END),
                         # Row A: scientific functions and backspace
-                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
-                            ExtraActionButton(content="√", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content="n!", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content="mod", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content="⌫", on_click=self.button_clicked, height=self._bh),
+                        ft.Row(spacing=8, controls=[
+                            ExtraActionButton(content="√", on_click=self.button_clicked),
+                            ExtraActionButton(content="n!", on_click=self.button_clicked),
+                            ExtraActionButton(content="mod", on_click=self.button_clicked),
+                            ExtraActionButton(content="⌫", on_click=self.button_clicked),
                         ]),
                         # Row B: clear, random, parentheses
-                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
-                            ExtraActionButton(content="CE", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content="rand", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content="(", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content=")", on_click=self.button_clicked, height=self._bh),
+                        ft.Row(spacing=8, controls=[
+                            ExtraActionButton(content="CE", on_click=self.button_clicked),
+                            ExtraActionButton(content="rand", on_click=self.button_clicked),
+                            ExtraActionButton(content="(", on_click=self.button_clicked),
+                            ExtraActionButton(content=")", on_click=self.button_clicked),
                         ]),
-                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
-                            ExtraActionButton(content="AC", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content="+/-", on_click=self.button_clicked, height=self._bh),
-                            ExtraActionButton(content="%", on_click=self.button_clicked, height=self._bh),
-                            ActionButton(content="/", on_click=self.button_clicked, height=self._bh),
+                        ft.Row(spacing=8, controls=[
+                            ExtraActionButton(content="AC", on_click=self.button_clicked),
+                            ExtraActionButton(content="+/-", on_click=self.button_clicked),
+                            ExtraActionButton(content="%", on_click=self.button_clicked),
+                            ActionButton(content="/", on_click=self.button_clicked),
                         ]),
-                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
-                            DigitButton(content="7", on_click=self.button_clicked, height=self._bh),
-                            DigitButton(content="8", on_click=self.button_clicked, height=self._bh),
-                            DigitButton(content="9", on_click=self.button_clicked, height=self._bh),
-                            ActionButton(content="*", on_click=self.button_clicked, height=self._bh),
+                        ft.Row(spacing=8, controls=[
+                            DigitButton(content="7", on_click=self.button_clicked),
+                            DigitButton(content="8", on_click=self.button_clicked),
+                            DigitButton(content="9", on_click=self.button_clicked),
+                            ActionButton(content="*", on_click=self.button_clicked),
                         ]),
-                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
-                            DigitButton(content="4", on_click=self.button_clicked, height=self._bh),
-                            DigitButton(content="5", on_click=self.button_clicked, height=self._bh),
-                            DigitButton(content="6", on_click=self.button_clicked, height=self._bh),
-                            ActionButton(content="-", on_click=self.button_clicked, height=self._bh),
+                        ft.Row(spacing=8, controls=[
+                            DigitButton(content="4", on_click=self.button_clicked),
+                            DigitButton(content="5", on_click=self.button_clicked),
+                            DigitButton(content="6", on_click=self.button_clicked),
+                            ActionButton(content="-", on_click=self.button_clicked),
                         ]),
-                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
-                            DigitButton(content="1", on_click=self.button_clicked, height=self._bh),
-                            DigitButton(content="2", on_click=self.button_clicked, height=self._bh),
-                            DigitButton(content="3", on_click=self.button_clicked, height=self._bh),
-                            ActionButton(content="+", on_click=self.button_clicked, height=self._bh),
+                        ft.Row(spacing=8, controls=[
+                            DigitButton(content="1", on_click=self.button_clicked),
+                            DigitButton(content="2", on_click=self.button_clicked),
+                            DigitButton(content="3", on_click=self.button_clicked),
+                            ActionButton(content="+", on_click=self.button_clicked),
                         ]),
                         # 0 has expand=2 to take double the space
-                        ft.Row(spacing=8, height=60 if fullscreen else None, controls=[
-                            DigitButton(content="0", expand=2, on_click=self.button_clicked, height=self._bh),
-                            DigitButton(content=".", on_click=self.button_clicked, height=self._bh),
-                            ActionButton(content="=", on_click=self.button_clicked, height=self._bh),
+                        ft.Row(spacing=8, controls=[
+                            DigitButton(content="0", expand=2, on_click=self.button_clicked),
+                            DigitButton(content=".", on_click=self.button_clicked),
+                            ActionButton(content="=", on_click=self.button_clicked),
                         ]),
                     ]
                 )
@@ -530,16 +519,10 @@ class CalculatorApp(ft.Column):
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 def main(page: ft.Page):
-    # Web always uses the card layout (fullscreen=False) so the browser chrome
-    # can never overlap the buttons. Scroll is enabled so the card is always reachable.
-    mobile = page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]
-    page.scroll = ft.ScrollMode.AUTO
-    if mobile:
+    if page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]:
         page.bgcolor = ft.Colors.BLACK
         page.padding = 0
-    else:
-        page.padding = ft.Padding.only(bottom=60)
-    page.add(CalculatorApp(fullscreen=False))
+    page.add(CalculatorApp())
 
 
 if __name__ == "__main__":
