@@ -174,6 +174,7 @@ class CalculatorApp(ft.Column):
         self.history_list = ft.Column(spacing=8, scroll=ft.ScrollMode.AUTO, expand=True)
         self.history_panel = ft.Container(
             width=380,
+            height=560,
             bgcolor=ft.Colors.BLACK,
             border_radius=20,
             padding=ft.Padding.only(left=12, right=12, top=20, bottom=12),
@@ -288,6 +289,7 @@ class CalculatorApp(ft.Column):
             # Clear only the current expression, keep history
             self.expression = ""
             self.new_input = True
+            self.expression_display.value = ""
             self.result.value = "0"
             self.expression_display.update()
             self.result.update()
@@ -299,14 +301,7 @@ class CalculatorApp(ft.Column):
             self.result.value = self.expression
             self.expression_display.update()
             self.result.update()
-        elif data in ["(", ")"]:
-            self.expression += data
-            self.expression_display.value = self.expression
-            self.result.value = self.expression
-            self.new_input = False
-            self.expression_display.update()
-            self.result.update()
-        elif data in ["+", "-", "*", "/"]:
+        elif data in ["(", ")", "+", "-", "*", "/"]:
             self.expression += data
             self.expression_display.value = self.expression
             self.result.value = self.expression
@@ -519,6 +514,7 @@ class CalculatorApp(ft.Column):
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 def main(page: ft.Page):
+    page.vertical_alignment = ft.MainAxisAlignment.CENTER
     if page.platform in [ft.PagePlatform.ANDROID, ft.PagePlatform.IOS]:
         page.bgcolor = ft.Colors.BLACK
         page.padding = 0
